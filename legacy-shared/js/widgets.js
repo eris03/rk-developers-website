@@ -121,7 +121,7 @@
     var parts = path.split('/').filter(function (p) { return p.length > 0; });
     if (parts.length > 0 && parts[parts.length - 1].indexOf('.') !== -1) parts.pop();
     var prefix = parts.length > 0 ? parts.map(function () { return '..'; }).join('/') + '/' : '';
-    return prefix + 'assets/' + filename;
+    return prefix + 'legacy-shared/assets/' + filename;
   }
 
   /* ══ CSS ══════════════════════════════════════════════════════ */

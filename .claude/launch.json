@@ -4,9 +4,20 @@
     {
       "name": "bmi-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "legacy-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/legacy-static-server.js"
+      ],
+      "port": 4321
     }
   ]
 }

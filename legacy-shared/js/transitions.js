@@ -15,7 +15,7 @@
     var parts = pathname.split('/').filter(function (p) { return p.length > 0; });
     if (parts.length > 0 && parts[parts.length - 1].indexOf('.') !== -1) parts.pop();
     var prefix = parts.length > 0 ? parts.map(function () { return '..'; }).join('/') + '/' : '';
-    return prefix + 'assets/' + name;
+    return prefix + 'legacy-shared/assets/' + name;
   }
 
   /* ── CSS ── */
