@@ -12,3 +12,5 @@ out
 *.avi
 *.mkv
 *.mbtree
+omnidash/
+public/omnidash.html
