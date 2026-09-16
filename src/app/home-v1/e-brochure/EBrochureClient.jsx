@@ -95,221 +95,119 @@ export default function EBrochureClient() {
       <NavBar activePage="e-brochure" />
 
       {/* ════════════════════════════════════
-          HERO — full screen two-column
+          HERO — centred two-page spread
       ════════════════════════════════════ */}
-      <section
-        className="relative z-10"
-        style={{ paddingTop: "88px" }}
-      >
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-10 w-full">
-          <div className="grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-14 items-start py-16 lg:py-20">
+      <section className="relative z-10" style={{ paddingTop: "100px" }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 w-full py-12 lg:py-20">
 
-            {/* LEFT — animated text content (sticky while image scrolls) */}
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:sticky"
-              style={{ top: "110px" }}
+          {/* Title */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="text-center mb-10"
+          >
+            <h1 className="font-extrabold text-2xl sm:text-3xl lg:text-4xl mb-2" style={{ color: "#86efac" }}>
+              BMI Housing — Official Brochure
+            </h1>
+            <p className="text-[15px] mb-6" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Click any page to view full size · Download your free copy below
+            </p>
+            {/* Download button — centred */}
+            <motion.a
+              href="/demo-brochure.pdf"
+              download="BMI-Housing-EBrochure.pdf"
+              whileHover={{ scale: 1.05, boxShadow: `0 12px 36px ${C.green}55` }}
+              whileTap={{ scale: 0.96 }}
+              className="relative inline-flex items-center gap-3 px-8 py-3.5 rounded-xl text-[14px] font-bold text-white overflow-hidden group"
+              style={{ background: `linear-gradient(135deg, ${C.green}, ${C.greenDark})`, boxShadow: `0 4px 20px ${C.green}44` }}
             >
-              {/* Badge tag */}
               <motion.div
-                initial={{ opacity: 0, y: -12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15, duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6"
-                style={{
-                  background: "rgba(34,197,94,0.12)",
-                  border: "1px solid rgba(34,197,94,0.3)",
-                }}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke={C.greenMid} strokeWidth={2} className="w-3.5 h-3.5">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span className="text-[11px] font-bold tracking-[0.35em] uppercase" style={{ color: C.greenMid }}>
-                  E-BROCHURE
-                </span>
-              </motion.div>
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+                style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%)" }}
+                animate={{ x: ["-100%", "100%"] }}
+                transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.4 }}
+              />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5 shrink-0">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download E-Brochure — Free
+            </motion.a>
+          </motion.div>
 
-              {/* Kannada heading — large */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="font-extrabold text-2xl md:text-3xl lg:text-4xl leading-snug mb-3"
-                style={{ color: "#86efac" }}
-              >
-                ಬೆಂಗಳೂರು ಮೆಟ್ರೋ ಸಿಟಿ ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್ ಹೌಸಿಂಗ್<br />
-                ಕೋ-ಆಪರೇಟಿವ್ ಸೊಸೈಟಿ ಲಿ.
-              </motion.h1>
+          {/* Two pages side by side */}
+          <div className="relative">
+            <div className="flex gap-3 sm:gap-5 items-start">
 
-              {/* English sub-heading — smaller */}
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.7 }}
-                className="text-[17px] md:text-[19px] font-semibold leading-snug mb-3"
-                style={{ color: "rgba(255,255,255,0.75)" }}
-              >
-                Bengaluru Metro City Infrastructure Housing<br />
-                Co-Operative Society Ltd
-              </motion.p>
-
-
-              {/* Download button */}
+              {/* Front page */}
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.6 }}
+                initial={{ clipPath: "inset(0 100% 0 0)", rotateY: -8 }}
+                animate={{ clipPath: "inset(0 0% 0 0)", rotateY: 0 }}
+                whileHover={{ scale: 1.025, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 0 2px rgba(34,197,94,0.5)` }}
+                transition={{ duration: 1.1, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
+                onClick={() => setOpenPage("front")}
+                className="flex-1 rounded-xl overflow-hidden cursor-pointer group"
+                style={{ boxShadow: "0 16px 60px rgba(0,0,0,0.5)", border: "1px solid rgba(34,197,94,0.2)", transformOrigin: "right center" }}
               >
-                <motion.button
-                  whileHover={{ scale: 1.05, boxShadow: `0 12px 36px ${C.green}55` }}
-                  whileTap={{ scale: 0.96 }}
-                  className="relative flex items-center gap-3 px-9 py-4 rounded-xl text-[14px] font-bold text-white overflow-hidden group"
-                  style={{ background: `linear-gradient(135deg, ${C.green}, ${C.greenDark})`, boxShadow: `0 4px 20px ${C.green}44` }}
-                >
-                  {/* Shimmer sweep */}
-                  <motion.div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
-                    style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%)" }}
-                    animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.4 }}
-                  />
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5 shrink-0">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  Download E-Brochure — Free
-                </motion.button>
-              </motion.div>
-            </motion.div>
-
-            {/* RIGHT — both brochure pages side by side */}
-            <div className="relative">
-              {/* Open-book two-page spread */}
-              <div className="flex gap-3 sm:gap-4 items-start">
-
-                {/* Front page */}
-                <motion.div
-                  initial={{ clipPath: "inset(0 100% 0 0)", rotateY: -8 }}
-                  animate={{ clipPath: "inset(0 0% 0 0)", rotateY: 0 }}
-                  whileHover={{ scale: 1.025, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 0 2px rgba(34,197,94,0.5)` }}
-                  transition={{ duration: 1.1, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                  onClick={() => setOpenPage("front")}
-                  className="flex-1 rounded-xl overflow-hidden cursor-pointer group"
-                  style={{
-                    boxShadow: "0 16px 60px rgba(0,0,0,0.5)",
-                    border: "1px solid rgba(34,197,94,0.2)",
-                    transformOrigin: "right center",
-                  }}
-                >
-                  <div className="flex items-center gap-1.5 px-2.5 py-1.5"
-                    style={{ background: "rgba(34,197,94,0.15)", borderBottom: "1px solid rgba(34,197,94,0.2)" }}>
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: C.greenMid }} />
-                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: C.greenMid }}>Front Page</span>
-                  </div>
-                  <div className="relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/bmi-happy.png"
-                      alt="BMI Housing E-Brochure Front Page"
-                      className="w-full h-auto"
-                      style={{ display: "block" }}
-                    />
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: "rgba(3,13,7,0.45)" }}>
-                      <div className="flex items-center gap-2 px-4 py-2 rounded-full"
-                        style={{ background: "rgba(34,197,94,0.25)", border: "1px solid rgba(34,197,94,0.5)", backdropFilter: "blur(8px)" }}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke={C.greenMid} strokeWidth={2} className="w-4 h-4">
-                          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                        </svg>
-                        <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: C.greenMid }}>View Full</span>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Spine divider */}
-                <div className="shrink-0 self-stretch w-px opacity-30" style={{ background: C.greenMid }} />
-
-                {/* Back page */}
-                <motion.div
-                  initial={{ clipPath: "inset(0 0% 0 100%)", rotateY: 8 }}
-                  animate={{ clipPath: "inset(0 0% 0 0%)", rotateY: 0 }}
-                  whileHover={{ scale: 1.025, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 0 2px rgba(34,197,94,0.5)` }}
-                  transition={{ duration: 1.1, delay: 0.65, ease: [0.76, 0, 0.24, 1] }}
-                  onClick={() => setOpenPage("back")}
-                  className="flex-1 rounded-xl overflow-hidden cursor-pointer group"
-                  style={{
-                    boxShadow: "0 16px 60px rgba(0,0,0,0.5)",
-                    border: "1px solid rgba(34,197,94,0.2)",
-                    transformOrigin: "left center",
-                  }}
-                >
-                  <div className="flex items-center gap-1.5 px-2.5 py-1.5"
-                    style={{ background: "rgba(34,197,94,0.15)", borderBottom: "1px solid rgba(34,197,94,0.2)" }}>
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: C.greenMid }} />
-                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: C.greenMid }}>Back Page</span>
-                  </div>
-                  <div className="relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/ebrochure-back.jpg"
-                      alt="BMI Housing E-Brochure Back Page"
-                      className="w-full h-auto"
-                      style={{ display: "block" }}
-                    />
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: "rgba(3,13,7,0.45)" }}>
-                      <div className="flex items-center gap-2 px-4 py-2 rounded-full"
-                        style={{ background: "rgba(34,197,94,0.25)", border: "1px solid rgba(34,197,94,0.5)", backdropFilter: "blur(8px)" }}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke={C.greenMid} strokeWidth={2} className="w-4 h-4">
-                          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                        </svg>
-                        <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: C.greenMid }}>View Full</span>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Floating badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.8, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 px-5 py-3 rounded-2xl whitespace-nowrap"
-                style={{
-                  background: "rgba(3,13,7,0.88)",
-                  backdropFilter: "blur(16px)",
-                  border: `1px solid ${C.greenMid}35`,
-                  boxShadow: `0 8px 32px rgba(0,0,0,0.5)`,
-                }}
-              >
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-                  style={{ background: `${C.greenMid}20`, border: `1px solid ${C.greenMid}40`, color: C.greenMid }}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5"
+                  style={{ background: "rgba(34,197,94,0.15)", borderBottom: "1px solid rgba(34,197,94,0.2)" }}>
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: C.greenMid }} />
+                  <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: C.greenMid }}>Front Page</span>
                 </div>
-                <div>
-                  <div className="font-bold text-[15px]" style={{ color: C.greenMid }}>2,500+ Happy Members</div>
-                  <div className="text-[9px] tracking-[0.15em] uppercase" style={{ color: "rgba(255,255,255,0.4)" }}>Trusted across Karnataka</div>
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/bmi-happy.png" alt="BMI Housing E-Brochure Front Page" className="w-full h-auto" style={{ display: "block" }} />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "rgba(3,13,7,0.45)" }}>
+                    <div className="flex items-center gap-2 px-4 py-2 rounded-full"
+                      style={{ background: "rgba(34,197,94,0.25)", border: "1px solid rgba(34,197,94,0.5)", backdropFilter: "blur(8px)" }}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke={C.greenMid} strokeWidth={2} className="w-4 h-4">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                      </svg>
+                      <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: C.greenMid }}>View Full</span>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
 
-              {/* Decorative glow */}
-              <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full pointer-events-none"
-                style={{ background: C.greenMid, opacity: 0.05, filter: "blur(50px)" }} />
+              {/* Spine divider */}
+              <div className="shrink-0 self-stretch w-px opacity-30" style={{ background: C.greenMid }} />
+
+              {/* Back page */}
+              <motion.div
+                initial={{ clipPath: "inset(0 0% 0 100%)", rotateY: 8 }}
+                animate={{ clipPath: "inset(0 0% 0 0%)", rotateY: 0 }}
+                whileHover={{ scale: 1.025, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 0 2px rgba(34,197,94,0.5)` }}
+                transition={{ duration: 1.1, delay: 0.55, ease: [0.76, 0, 0.24, 1] }}
+                onClick={() => setOpenPage("back")}
+                className="flex-1 rounded-xl overflow-hidden cursor-pointer group"
+                style={{ boxShadow: "0 16px 60px rgba(0,0,0,0.5)", border: "1px solid rgba(34,197,94,0.2)", transformOrigin: "left center" }}
+              >
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5"
+                  style={{ background: "rgba(34,197,94,0.15)", borderBottom: "1px solid rgba(34,197,94,0.2)" }}>
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: C.greenMid }} />
+                  <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: C.greenMid }}>Back Page</span>
+                </div>
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/ebrochure-back.jpg" alt="BMI Housing E-Brochure Back Page" className="w-full h-auto" style={{ display: "block" }} />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "rgba(3,13,7,0.45)" }}>
+                    <div className="flex items-center gap-2 px-4 py-2 rounded-full"
+                      style={{ background: "rgba(34,197,94,0.25)", border: "1px solid rgba(34,197,94,0.5)", backdropFilter: "blur(8px)" }}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke={C.greenMid} strokeWidth={2} className="w-4 h-4">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                      </svg>
+                      <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: C.greenMid }}>View Full</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
 
           </div>
+
         </div>
       </section>
 
@@ -371,12 +269,65 @@ export default function EBrochureClient() {
                   border: `1px solid rgba(34,197,94,0.4)`,
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={openPage === "front" ? "/bmi-happy.png" : "/ebrochure-back.jpg"}
-                  alt={openPage === "front" ? "BMI E-Brochure Front Page" : "BMI E-Brochure Back Page"}
-                  className="w-full h-auto block"
-                />
+                {openPage === "front" ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src="/bmi-happy.png" alt="BMI E-Brochure Front Page" className="w-full h-auto block" />
+                ) : (
+                  /* ── Styled Back Page ── */
+                  <div style={{ background: "#e8f5e0", fontFamily: "Arial, sans-serif", padding: "16px", fontSize: "11px", color: "#1a1a1a" }}>
+                    {/* Documents section */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px", border: "2px solid #2d7a2d", padding: "10px", background: "#fff" }}>
+                      <div>
+                        <div style={{ fontWeight: "bold", textDecoration: "underline", marginBottom: "6px", fontSize: "12px" }}>Documents to be attached with Application</div>
+                        {["1. 4 Passport Size photo", "2. Address proof", "3. Government ID Proof", "4. Nominee ID Proof & 1 Passport Size photo", "5. Payment Mode: Cheque, DD, NEFT, RTGS or IMPS"].map((d,i) => <div key={i} style={{ marginBottom: "3px" }}>{d}</div>)}
+                        <div style={{ fontStyle: "italic", fontSize: "10px", marginTop: "6px" }}>In favour of <strong>"BENGALURU METRO CITY INFRASTRUCTURE HOUSING CO-OPERATIVE SOCIETY"</strong></div>
+                      </div>
+                      <div style={{ borderLeft: "1px solid #ccc", paddingLeft: "10px" }}>
+                        <div style={{ fontWeight: "bold", textDecoration: "underline", marginBottom: "6px", fontSize: "12px" }}>ಅ ಸ ಸಲು ಅಗತ ವಿರುವ ಝಖಿಲೆಗಳ</div>
+                        {["1. 4 ಭೋ ತದ ಫೋ", "2. ವಿಸ ಪ ಪವ", "3. ಸ ರಿ ಗರುತಿನ ಚೀ", "4. ಮಿನಿ ಐಡಿ ಪ ಪವ ಮತು 1 ಭೋ ತದ ಫೋ", "5. ಪತ ವಿ ಪ Cheque, DD, NEFT, RTGS or IMPS"].map((d,i) => <div key={i} style={{ marginBottom: "3px" }}>{d}</div>)}
+                      </div>
+                    </div>
+
+                    {/* Developments */}
+                    <div style={{ textAlign: "center", fontWeight: "900", fontSize: "16px", letterSpacing: "3px", marginBottom: "8px", color: "#1a5c1a" }}>DEVELOPMENTS</div>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
+                      <div>
+                        <div style={{ fontWeight: "bold", fontSize: "13px", borderBottom: "2px solid #2d7a2d", paddingBottom: "4px", marginBottom: "6px" }}>North Metro City</div>
+                        {["1. Devanahalli DC Office", "2. ITIR Tech Park (12,000 Acres)", "3. Amity University", "4. Harrow International School", "5. Gitam University", "6. Doddaballapura Industrial Area", "7. Padukone–Dravid Sport Academy", "8. Vihaan Public School", "9. Cambridge Institute of Technology", "10. Stonehill International School", "11. EXIDE — Lithium Ion Battery Mfr.", "12. Brigade WTC", "13. Carl Zeiss", "14. FOXCONN", "15. KIA Motors"].map((d,i) => <div key={i} style={{ marginBottom: "2px" }}>{d}</div>)}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight: "bold", fontSize: "13px", borderBottom: "2px solid #2d7a2d", paddingBottom: "4px", marginBottom: "6px" }}>Garden City</div>
+                        {["1. 135 Acres Brigade Orchards", "2. Chanakya University", "3. Sattva Park Cubix", "4. Airport T2", "5. Ramaiah Hospital", "6. METRO Phase 2A", "7. KIADB", "8. Akash Medical Institute", "9. Devanahalli Business Park", "10. Devanahalli Railway Station", "11. Proposed Embassy IT Park", "12. EXIDE — Lithium Ion Battery Mfr.", "13. Brigade WTC", "14. Carl Zeiss", "15. FOXCONN", "16. KIA Motors"].map((d,i) => <div key={i} style={{ marginBottom: "2px" }}>{d}</div>)}
+                      </div>
+                    </div>
+
+                    {/* Amenities */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
+                      <div>
+                        <div style={{ textAlign: "center", fontWeight: "900", fontSize: "14px", letterSpacing: "2px", marginBottom: "6px", color: "#1a5c1a" }}>AMENITIES</div>
+                        {["1. 60ft Main Road", "2. Water Connection", "3. Under Ground Sewage Connection", "4. Drainage System", "5. Underground Electricity", "6. Entrance Arch", "7. Sewage Treatment Plant", "8. Street Lights", "9. Amphi Theater", "10. Theme Parks", "11. Club House", "12. Swimming Pool"].map((d,i) => <div key={i} style={{ marginBottom: "2px" }}>{d}</div>)}
+                      </div>
+                      <div>
+                        <div style={{ textAlign: "center", fontWeight: "900", fontSize: "14px", letterSpacing: "2px", marginBottom: "6px", color: "#1a5c1a" }}>ROUTE MAP</div>
+                        <div style={{ background: "#c8e6c9", border: "1px solid #2d7a2d", borderRadius: "8px", padding: "12px", textAlign: "center" }}>
+                          <a href="https://maps.app.goo.gl/uSXL9N2KSsUHkz5o7" target="_blank" rel="noopener noreferrer" style={{ color: "#1a5c1a", fontWeight: "bold", fontSize: "12px" }}>📍 View on Google Maps →</a>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Note */}
+                    <div style={{ border: "1px solid #2d7a2d", padding: "8px", marginBottom: "10px", background: "#f0fff0" }}>
+                      <div style={{ fontWeight: "bold", marginBottom: "4px" }}>NOTE :</div>
+                      {["Loan Facility will be available after layout plan approval from the Concerned Authorities", "Corner sites will be charged extra at the time of Allotment", "Allotment will be done on \"FIRST COME FIRST SERVE BASES\""].map((n,i) => <div key={i} style={{ marginBottom: "2px" }}>• {n}</div>)}
+                    </div>
+
+                    {/* Footer */}
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <div style={{ fontSize: "18px", fontWeight: "900", color: "#1a5c1a" }}>📞 +91 7710 556677</div>
+                      <div style={{ border: "2px solid #2d7a2d", borderRadius: "50%", padding: "10px", textAlign: "center", fontSize: "10px", fontWeight: "bold", width: "80px" }}>Bookings open for General Public Also</div>
+                    </div>
+                  </div>
+                )}
               </motion.div>
 
               {/* Page switcher pills */}

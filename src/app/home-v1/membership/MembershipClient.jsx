@@ -385,17 +385,6 @@ export default function MembershipClient() {
             )}
           </AnimatePresence>
 
-          {/* ₹100 note */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
-            className="mb-8 flex items-center gap-3 px-5 py-4 rounded-2xl"
-            style={{ background: "#fef9c3", border: `1.5px solid #fbbf24` }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth={2} className="w-5 h-5 shrink-0">
-              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-            <p className="text-[13px] font-semibold" style={{ color: "#92400e" }}>
-              Application Form Charges: <strong>₹ 100/-</strong> (Non-refundable)
-            </p>
-          </motion.div>
 
           <form onSubmit={handleSubmit}>
 
@@ -655,16 +644,16 @@ export default function MembershipClient() {
               </div>
             </Card>
 
-            {/* ══ CARD 6 — SHARES & FEE DETAILS ══ */}
+            {/* ══ CARD 6 — SHARES ══ */}
             <Card delay={0.14}>
               <CardHeader
-                title="Shares &amp; Fee Details"
-                subtitle="Share application and fee structure"
+                title="Shares"
+                subtitle="Share application details"
                 icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>}
                 accent="#d1fae5" iconColor={C.green}
               />
 
-              <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <Input label="No. of Shares Required (Minimum 10 = TEN)" required
                     type="number" value={10} readOnly />
@@ -673,32 +662,6 @@ export default function MembershipClient() {
                   </p>
                 </div>
                 <Textarea label="Remarks, if any" optional rows={3} placeholder="Any additional information or remarks…" />
-              </div>
-
-              {/* FEE TABLE — read-only, preset values */}
-              <div>
-                <p className="text-[12px] font-extrabold tracking-[0.12em] uppercase mb-3" style={{ color: C.text }}>
-                  Fee Details
-                </p>
-                <div className="overflow-x-auto rounded-2xl" style={{ border: `1.5px solid ${C.border}` }}>
-                  <table className="w-full border-collapse">
-                    <thead>
-                      <tr style={{ background: `linear-gradient(135deg, ${C.greenDark}, #0d2818)` }}>
-                        <th className="px-4 py-3 text-[11px] font-bold text-center text-white w-12">Sl.</th>
-                        <th className="px-4 py-3 text-[11px] font-bold text-left text-white">Particulars</th>
-                        <th className="px-4 py-3 text-[11px] font-bold text-right text-white w-28">Rs.</th>
-                        <th className="px-4 py-3 text-[11px] font-bold text-right text-white w-24">Ps.</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <FeeRow serial="1" item="Membership Fee" rs="300" ps="00" />
-                      <FeeRow serial="2" item="Share Fee" rs="100" ps="00" />
-                      <FeeRow serial="3" item="Share Amount (Min. 10 Shares)" rs="2,000" ps="00" />
-                      <FeeRow serial="4" item="Admission Fee" rs="100" ps="00" />
-                      <FeeRow serial="" item="TOTAL" rs="2,500" ps="00" highlight />
-                    </tbody>
-                  </table>
-                </div>
               </div>
             </Card>
 
@@ -740,7 +703,7 @@ export default function MembershipClient() {
                     )}
                   </div>
                   <span className="text-[13px] leading-relaxed select-none font-semibold" style={{ color: C.text }}>
-                    I agree to all the above terms, conditions, and the declaration stated above.
+                    I agree to all the terms, conditions, and the declaration stated.
                   </span>
                 </motion.div>
               </div>

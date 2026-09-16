@@ -28,7 +28,7 @@ export async function POST(req) {
           </div>
         </div>
         <div style="padding:14px 36px;text-align:center;color:#9ca3af;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;background:#f9fafb;border:1px solid #e5e7eb;border-top:none;">
-          BMI Housing Co-Operative Society Ltd · Bengaluru 560092
+          BMI Housing Co-Operative Society Ltd · 1st Cross, 15th Main E Block, Beside Nandana Palace, Sahakarnagar, Bengaluru-560092
         </div>
       </div>
     `;

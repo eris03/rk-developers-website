@@ -6,54 +6,20 @@ import NavBar from "../../components/NavBar";
 import SiteFooter from "../../components/SiteFooter";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
 
-/* ── Click-to-play video player ── */
+/* ── Simple native video player ── */
 function VideoPlayer({ src, poster }) {
-  const [playing, setPlaying] = useState(false);
   return (
     <div className="relative w-full rounded-2xl overflow-hidden bg-black" style={{ aspectRatio: "16/9" }}>
-      {playing ? (
-        /* eslint-disable-next-line jsx-a11y/media-has-caption */
-        <video
-          src={src}
-          autoPlay
-          playsInline
-          controls
-          className="absolute inset-0 w-full h-full object-contain"
-          style={{ background: "#000" }}
-        />
-      ) : (
-        <div
-          className="absolute inset-0 cursor-pointer group"
-          onClick={() => setPlaying(true)}
-          role="button"
-          aria-label="Play virtual tour"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt="Virtual Tour Thumbnail" className="w-full h-full object-cover" />
-          {/* dark overlay */}
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300" />
-          {/* play button */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
-              className="flex items-center justify-center w-20 h-20 rounded-full"
-              style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "2px solid rgba(255,255,255,0.5)", boxShadow: "0 8px 40px rgba(0,0,0,0.5)" }}
-            >
-              <svg viewBox="0 0 24 24" fill="white" className="w-9 h-9 ml-1.5 drop-shadow">
-                <polygon points="5,3 19,12 5,21" />
-              </svg>
-            </motion.div>
-          </div>
-          {/* label */}
-          <div
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full text-[12px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.15)" }}
-          >
-            ▶ Play Virtual Tour
-          </div>
-        </div>
-      )}
+      {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+      <video
+        src={src}
+        poster={poster}
+        controls
+        playsInline
+        preload="auto"
+        className="w-full h-full object-contain"
+        style={{ background: "#000", display: "block" }}
+      />
     </div>
   );
 }
@@ -96,7 +62,7 @@ function Navbar() {
             whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: "spring", stiffness: 300 }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/bmi-logo.png" alt="BMI" className="w-full h-full object-contain scale-[1.28]" />
+            <img src="/bmi-logo-new.png" alt="BMI" className="w-full h-full object-contain scale-[1.28]" />
           </motion.div>
           <div className="hidden sm:block leading-none">
             <div className="font-bold text-[14px]" style={{ color: C.greenDark }}>BMI Housing</div>
@@ -469,7 +435,7 @@ export default function GardenCityClient() {
 
               {/* Tap hint */}
               <div className="text-center py-1.5 text-[11px] font-semibold tracking-wide" style={{ background: "#dcfce7", color: "#16a34a" }}>
-                👆 Tap any row to view full details
+                Tap any row to view full details
               </div>
 
               {/* Table */}
@@ -640,6 +606,7 @@ export default function GardenCityClient() {
               <span className="text-[15px] tracking-[0.5em] uppercase font-extrabold" style={{ color: C.green }}>Nearby</span>
               <span className="w-8 h-px" style={{ background: C.green }} />
             </div>
+            <p className="font-extrabold text-2xl md:text-3xl mb-1" style={{ color: C.green }}>ಸಮೀಪದ ಅಭಿವೃದ್ಧಿಗಳು</p>
             <h2 className="font-extrabold text-3xl md:text-4xl" style={{ color: C.text }}>
               <span style={{ background: `linear-gradient(90deg,${C.green},${C.greenMid})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 Developments
@@ -661,10 +628,21 @@ export default function GardenCityClient() {
               "Akash Medical Institute",
               "Devanahalli Business Park",
               "Devanahalli Railway Station",
+              "Proposed Embassy IT Park",
+              "Amity University",
+              "Gitam University",
+              "Harrow International School",
+              "Stonehill International School",
+              "Padukone & Dravid Sport Excellence",
+              "EXIDE — India's Biggest Lithium Ion Battery Manufacturer",
+              "Brigade World Trade Center (WTC)",
+              "Carl Zeiss",
+              "FOXCONN",
+              "KIA Motors",
               "For More Developments →",
             ].map((item, i) => {
               const isActive = activeDevIdx === i;
-              const isLinkItem = i === 10;
+              const isLinkItem = i === 23;
               return (
                 /* outer wrapper handles entrance animation */
                 <motion.div key={i}
@@ -747,6 +725,7 @@ export default function GardenCityClient() {
           >
             ಸೌಲಭ್ಯಗಳು · Amenities
           </div>
+          <p className="font-extrabold text-2xl md:text-3xl mb-1" style={{ color: C.green }}>ಪ್ರೀಮಿಯಂ ಸೌಲಭ್ಯಗಳು</p>
           <h2 className="font-extrabold text-4xl md:text-5xl tracking-tight mb-4" style={{ color: C.text }}>
             Premium{" "}
             <span style={{ background: `linear-gradient(90deg,${C.green},${C.greenMid})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
@@ -871,6 +850,10 @@ export default function GardenCityClient() {
       {/* ── CTA ── */}
       <section className="px-6 lg:px-10 py-16 text-center"
         style={{ background: `linear-gradient(135deg, #071a0e, #0d2818)` }}>
+        <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          className="font-extrabold text-2xl mb-1" style={{ color: "#86efac" }}>
+          ಗಾರ್ಡನ್ ಸಿಟಿಯಲ್ಲಿ ಆಸಕ್ತಿ ಇದೆಯೇ?
+        </motion.p>
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="font-extrabold text-3xl text-white mb-4">
           Interested in Garden City?

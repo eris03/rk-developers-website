@@ -843,13 +843,6 @@ export default function PurchaseSiteClient() {
           </motion.a>
         </motion.div>
 
-        {/* Office reference */}
-        <div className="text-center pb-4">
-          <p className="text-[12px]" style={{ color: C.muted }}>
-            Reg. No: JRB/RGN/CR-13/51578/2022-23 &nbsp;·&nbsp; Ph: 080 66469061 &nbsp;·&nbsp;
-            <a href="mailto:info@bmihousing.com" className="hover:underline" style={{ color: C.green }}>info@bmihousing.com</a>
-          </p>
-        </div>
       </form>
 
       <SiteFooter />

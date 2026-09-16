@@ -90,7 +90,7 @@ function OrbitalLogo() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/bmi-logo.png" alt="BMI Official Seal" className="w-full h-full object-contain scale-[1.28]" />
+        <img src="/bmi-logo-new.png" alt="BMI Official Seal" className="w-full h-full object-contain scale-[1.28]" />
       </motion.div>
     </div>
   );
@@ -182,13 +182,12 @@ function BetterTextCard({ item, index, onClick }) {
       whileHover={{ y: -8, scale: 1.03, boxShadow: "0 24px 60px rgba(22,163,74,0.18), 0 8px 20px rgba(0,0,0,0.1)" }}
       whileTap={{ scale: 0.97 }}
       onClick={onClick}
-      className="relative rounded-2xl overflow-hidden cursor-pointer p-6 flex flex-col gap-3"
+      className="relative rounded-2xl overflow-hidden cursor-pointer p-6 flex flex-col gap-3 h-full"
       style={{
         background: "#ffffff",
         border: "1px solid #d1fae5",
         boxShadow: "0 4px 20px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
         transformStyle: "preserve-3d",
-        minHeight: "120px",
       }}
     >
       {/* Top accent line */}
@@ -483,12 +482,12 @@ export default function ProjectsClient() {
               </span>
             </h2>
             <p className="text-[15px] max-w-2xl mx-auto" style={{ color: C.body }}>
-              Seven pillars that set BMI Housing apart — from transparent pricing and world-class amenities to genuine customer care. Click any card to explore.
+              Transparent pricing. World-class amenities. Genuine care. Discover what makes BMI Housing the most trusted co-operative society in North Bengaluru — backed by 2,500+ happy families and a government-registered promise.
             </p>
           </motion.div>
 
-          {/* Masonry image grid */}
-          <MasonryGrid columns={3} gap={5} className="hidden lg:block">
+          {/* Uniform grid — all cards same height */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {UNIFIED_ITEMS.map((item, i) => (
               <BetterTextCard
                 key={item.name}
@@ -497,28 +496,7 @@ export default function ProjectsClient() {
                 onClick={() => { setActiveItem(i); setShowGrid(true); }}
               />
             ))}
-          </MasonryGrid>
-          {/* 2-col for md, 1-col for sm */}
-          <MasonryGrid columns={2} gap={4} className="hidden sm:block lg:hidden">
-            {UNIFIED_ITEMS.map((item, i) => (
-              <BetterTextCard
-                key={item.name}
-                item={item}
-                index={i}
-                onClick={() => { setActiveItem(i); setShowGrid(true); }}
-              />
-            ))}
-          </MasonryGrid>
-          <MasonryGrid columns={1} gap={4} className="sm:hidden">
-            {UNIFIED_ITEMS.map((item, i) => (
-              <BetterTextCard
-                key={item.name}
-                item={item}
-                index={i}
-                onClick={() => { setActiveItem(i); setShowGrid(true); }}
-              />
-            ))}
-          </MasonryGrid>
+          </div>
 
         </div>
       </section>
@@ -609,70 +587,6 @@ export default function ProjectsClient() {
               })}
             </div>
           </div>
-
-          {/* Project Director & Managers */}
-          <div>
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-3 mb-2">
-                <span className="w-12 h-px" style={{ background: "linear-gradient(90deg, transparent, #16a34a)" }} />
-                <span className="text-[10px] tracking-[0.4em] font-extrabold uppercase" style={{ color: "#16a34a" }}>Management</span>
-                <span className="w-12 h-px" style={{ background: "linear-gradient(90deg, #16a34a, transparent)" }} />
-              </div>
-              <h3 className="font-extrabold text-2xl" style={{ color: "#14532d" }}>Project Director &amp; Managers</h3>
-            </div>
-
-            {/* Row 1 — 3 cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5 max-w-4xl mx-auto">
-              {[
-                { name: "Harsha V",   role: "Project Director" },
-                { name: "Manoj",      role: "Project Manager" },
-                { name: "Aman Kumar", role: "Project Manager" },
-              ].map(({ name, role }, i) => {
-                const accents = ["#16a34a", "#15803d", "#22c55e"];
-                return (
-                  <motion.div key={name}
-                    initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.5 }}
-                    whileHover={{ y: -6, boxShadow: `0 20px 40px ${accents[i]}30` }}
-                    className="relative rounded-2xl overflow-hidden"
-                    style={{ background: "#fff", border: `1.5px solid ${accents[i]}30`,
-                      boxShadow: `0 4px 16px rgba(0,0,0,0.07), 0 0 0 1px ${accents[i]}15` }}>
-                    <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${accents[i]}, ${accents[i]}88)` }} />
-                    <div className="px-5 py-5">
-                      <div className="font-bold text-[14px] leading-tight" style={{ color: "#1c3a1c" }}>{name}</div>
-                      <div className="text-[10px] font-bold tracking-[0.2em] uppercase mt-0.5" style={{ color: accents[i] }}>{role}</div>
-                    </div>
-                    </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Row 2 — 3 cards centered */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
-              {[
-                { name: "Raveena",   role: "Project Manager" },
-                { name: "Venugopal", role: "Project Manager" },
-                { name: "Manjula",   role: "Project Manager" },
-              ].map(({ name, role }, i) => {
-                const accents = ["#14532d", "#16a34a", "#15803d"];
-                return (
-                  <motion.div key={name}
-                    initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }} transition={{ delay: 0.24 + i * 0.08, duration: 0.5 }}
-                    whileHover={{ y: -6, boxShadow: `0 20px 40px ${accents[i]}30` }}
-                    className="relative rounded-2xl overflow-hidden"
-                    style={{ background: "#fff", border: `1.5px solid ${accents[i]}30`,
-                      boxShadow: `0 4px 16px rgba(0,0,0,0.07), 0 0 0 1px ${accents[i]}15` }}>
-                    <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${accents[i]}, ${accents[i]}88)` }} />
-                    <div className="px-5 py-5">
-                      <div className="font-bold text-[14px] leading-tight" style={{ color: "#1c3a1c" }}>{name}</div>
-                      <div className="text-[10px] font-bold tracking-[0.2em] uppercase mt-0.5" style={{ color: accents[i] }}>{role}</div>
-                    </div>
-                    </motion.div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -726,6 +640,7 @@ export default function ProjectsClient() {
               <BankRow label="Account Number" value="73750200003586" mono delay={0.2} />
               <BankRow label="Branch" value="GANGA NAGAR" delay={0.3} />
               <BankRow label="IFSC Code" value="BARB0VJGANG" mono delay={0.4} />
+              <p className="text-[11px] mt-1 ml-1" style={{ color: "#6b7280" }}>(Note: After BARB0 — that is <strong>zero 0</strong>, not the letter O)</p>
               <motion.div
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ delay: 0.55 }}

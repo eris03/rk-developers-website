@@ -153,7 +153,7 @@ export default function ContactClient() {
             <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center overflow-hidden"
               style={{ border: "3px solid rgba(255,255,255,0.25)", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/bmi-logo.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
+              <img src="/bmi-logo-new.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
             </div>
           </motion.div>
 
@@ -196,7 +196,7 @@ export default function ContactClient() {
               <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0"
                 style={{ border: "2px solid rgba(255,255,255,0.25)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/bmi-logo.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
+                <img src="/bmi-logo-new.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
               </div>
               <div>
                 <div className="font-extrabold text-[15px] text-white leading-tight">
@@ -364,7 +364,6 @@ export default function ContactClient() {
                   <option>Plot Pricing Enquiry</option>
                   <option>Membership Application</option>
                   <option>Payment / EMI Enquiry</option>
-                  <option>Documents / Legal Enquiry</option>
                   <option>Other</option>
                 </select>
               </Field>

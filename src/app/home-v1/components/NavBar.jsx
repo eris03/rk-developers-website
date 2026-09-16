@@ -150,11 +150,11 @@ export default function NavBar({ activePage = "", showTicker = false }) {
               transition={{ type: "spring", stiffness: 300 }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/bmi-logo.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
+              <img src="/bmi-logo-new.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
             </motion.div>
-            <div className="leading-none">
-              <div className="font-bold text-[14px]" style={{ color: C.greenDark }}>BMI Housing</div>
-              <div className="text-[8px] tracking-[0.28em] uppercase mt-0.5" style={{ color: C.muted }}>Co-Op Society</div>
+            <div className="leading-snug">
+              <div className="font-bold text-[12px] leading-tight" style={{ color: C.greenDark }}>ಬೆಂಗಳೂರು ಮೆಟ್ರೋ ಸಿಟಿ ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್ ಹೌಸಿಂಗ್</div>
+              <div className="text-[10px] mt-0.5" style={{ color: C.muted }}>ಕೋ-ಆಪರೇಟಿವ್ ಸೊಸೈಟಿ ಲಿ.</div>
             </div>
           </a>
 
@@ -358,10 +358,10 @@ export default function NavBar({ activePage = "", showTicker = false }) {
                 <div className="flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/bmi-logo.png"
+                    src="/bmi-logo-new.png"
                     alt="BMI" className="w-8 h-8 rounded-full object-contain scale-[1.28]"
                   />
-                  <span className="font-bold text-[14px]" style={{ color: C.greenDark }}>BMI Housing</span>
+                  <span className="font-bold text-[11px] leading-tight" style={{ color: C.greenDark }}>ಬೆಂಗಳೂರು ಮೆಟ್ರೋ ಸಿಟಿ ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್ ಹೌಸಿಂಗ್</span>
                 </div>
                 <button onClick={() => setMobileOpen(false)} className="w-8 h-8 flex items-center justify-center rounded-lg"
                   style={{ background: "#f0fdf4" }}>
@@ -375,7 +375,7 @@ export default function NavBar({ activePage = "", showTicker = false }) {
               <div className="flex-1 px-4 py-5 flex flex-col gap-1">
                 {[
                   { label: "Home",         href: "/" },
-                  { label: "Our Projects", href: "/our-projects" },
+                  { label: "Our Projects", href: "/our-projects/garden-city" },
                   { label: "About Us",     href: "/our-projects#about" },
                 ].map((lk, i) => (
                   <motion.a

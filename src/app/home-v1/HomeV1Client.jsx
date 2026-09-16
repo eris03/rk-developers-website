@@ -308,17 +308,18 @@ export default function HomeV1Client() {
             </motion.a>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.7 }}
-            className="flex flex-wrap items-center justify-center gap-3">
-            <StatBadge value="2,500+" label="Members"       delay={1.05} />
-            <StatBadge value="2"     label="Projects"       delay={1.12} />
-            <StatBadge value="Govt." label="Registered"     delay={1.19} />
-            <StatBadge value="₹1,249" label="Starting/sqft" delay={1.26} />
-          </motion.div>
         </div>
 
       </section>
+
+      {/* ── Stat badges — outside hero so video is fully visible ── */}
+      <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-6"
+        style={{ background: "linear-gradient(180deg, rgba(3,13,7,0.92) 0%, #050a1a 100%)" }}>
+        <StatBadge value="2,500+" label="Members"       delay={0} />
+        <StatBadge value="2"     label="Projects"       delay={0.07} />
+        <StatBadge value="Govt." label="Registered"     delay={0.14} />
+        <StatBadge value="₹1,249" label="Starting/sqft" delay={0.21} />
+      </div>
 
       {/* ════════════════════════════════════
           OUR PROJECTS — 3D SHOWCASE
@@ -504,8 +505,8 @@ export default function HomeV1Client() {
             <FeatureCard delay={0.12} accent={C.yellow} title="Smart-Home Ready"
               desc="Underground electricity, 24/7 water supply, 60ft wide roads, themed clubhouse & swimming pool — infrastructure for tomorrow's lifestyle."
             />
-            <FeatureCard delay={0.24} accent={C.red} title="Secure Co-Op Investment"
-              desc="Government-registered co-operative society. Flexible 4-EMI payment plan. Layouts approved by DTCP & BMRDA in North Bengaluru's fastest-appreciating zone."
+            <FeatureCard delay={0.24} accent={C.red} title="Secure Investment"
+              desc="Government-registered co-operative society. Flexible 4-EMI payment plan. Layouts in North Bengaluru's fastest-appreciating zone."
             />
           </div>
         </div>

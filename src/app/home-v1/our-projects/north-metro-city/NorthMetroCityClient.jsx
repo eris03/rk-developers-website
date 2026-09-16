@@ -6,54 +6,20 @@ import NavBar from "../../components/NavBar";
 import SiteFooter from "../../components/SiteFooter";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
 
-/* ── Click-to-play video player ── */
+/* ── Simple native video player ── */
 function VideoPlayer({ src, poster }) {
-  const [playing, setPlaying] = useState(false);
   return (
     <div className="relative w-full rounded-2xl overflow-hidden bg-black" style={{ aspectRatio: "16/9" }}>
-      {playing ? (
-        /* eslint-disable-next-line jsx-a11y/media-has-caption */
-        <video
-          src={src}
-          autoPlay
-          playsInline
-          controls
-          className="absolute inset-0 w-full h-full object-contain"
-          style={{ background: "#000" }}
-        />
-      ) : (
-        <div
-          className="absolute inset-0 cursor-pointer group"
-          onClick={() => setPlaying(true)}
-          role="button"
-          aria-label="Play virtual tour"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt="Virtual Tour Thumbnail" className="w-full h-full object-cover" />
-          {/* dark overlay */}
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300" />
-          {/* play button */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
-              className="flex items-center justify-center w-20 h-20 rounded-full"
-              style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "2px solid rgba(255,255,255,0.5)", boxShadow: "0 8px 40px rgba(0,0,0,0.5)" }}
-            >
-              <svg viewBox="0 0 24 24" fill="white" className="w-9 h-9 ml-1.5 drop-shadow">
-                <polygon points="5,3 19,12 5,21" />
-              </svg>
-            </motion.div>
-          </div>
-          {/* label */}
-          <div
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full text-[12px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.15)" }}
-          >
-            ▶ Play Virtual Tour
-          </div>
-        </div>
-      )}
+      {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+      <video
+        src={src}
+        poster={poster}
+        controls
+        playsInline
+        preload="auto"
+        className="w-full h-full object-contain"
+        style={{ background: "#000", display: "block" }}
+      />
     </div>
   );
 }
@@ -99,7 +65,7 @@ function Navbar() {
             whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: "spring", stiffness: 300 }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/bmi-logo.png" alt="BMI" className="w-full h-full object-contain scale-[1.28]" />
+            <img src="/bmi-logo-new.png" alt="BMI" className="w-full h-full object-contain scale-[1.28]" />
           </motion.div>
           <div className="hidden sm:block leading-none">
             <div className="font-bold text-[14px]" style={{ color: C.orange }}>BMI Housing</div>
@@ -398,7 +364,7 @@ export default function NorthMetroCityClient() {
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 shrink-0">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
                       </svg>
-                      Next to Amity University Chappradakana Main Road, Bengaluru
+                      Next to Amity University, Devanahalli Main Road, Bengaluru
                     </div>
                     <motion.a href="/application-registration"
                       whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
@@ -466,12 +432,12 @@ export default function NorthMetroCityClient() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 shrink-0">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
                 </svg>
-                Next to Amity University Chappradakana Main Road, Bengaluru
+                Next to Amity University, Devanahalli Main Road, Bengaluru
               </div>
 
               {/* Tap hint */}
               <div className="text-center py-1.5 text-[11px] font-semibold tracking-wide" style={{ background: "#ffedd5", color: "#ea580c" }}>
-                👆 Tap any row to view full details
+                Tap any row to view full details
               </div>
 
               {/* Table */}
@@ -642,6 +608,7 @@ export default function NorthMetroCityClient() {
               <span className="text-[15px] tracking-[0.5em] uppercase font-extrabold" style={{ color: C.orangeMid }}>Nearby</span>
               <span className="w-8 h-px" style={{ background: C.orangeBright }} />
             </div>
+            <p className="font-extrabold text-2xl md:text-3xl mb-1" style={{ color: C.orangeMid }}>ಸಮೀಪದ ಅಭಿವೃದ್ಧಿಗಳು</p>
             <h2 className="font-extrabold text-3xl md:text-4xl" style={{ color: C.text }}>
               <span style={{ background: `linear-gradient(90deg,${C.orangeMid},${C.orangeBright})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 Developments
@@ -660,14 +627,18 @@ export default function NorthMetroCityClient() {
               "Gitam University",
               "Doddaballapura Industrial Area",
               "Padukone–Dravid Sport Academy",
-              "Vihaan Public School",
+              "FOXCONN",
               "Cambridge Institute of Technology",
               "Stonehill International School",
               "Kempegowda International Airport",
+              "EXIDE — India's Biggest Lithium Ion Battery Manufacturer",
+              "Brigade World Trade Center (WTC)",
+              "Carl Zeiss",
+              "KIA Motors",
               "For More Developments →",
             ].map((item, i) => {
               const isActive = activeDevIdx === i;
-              const isLinkItem = i === 11;
+              const isLinkItem = i === 15;
               return (
                 <motion.div key={i}
                   initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }}
@@ -748,6 +719,7 @@ export default function NorthMetroCityClient() {
           >
             Amenities
           </div>
+          <p className="font-extrabold text-2xl md:text-3xl mb-1" style={{ color: "#f97316" }}>ಪ್ರೀಮಿಯಂ ಸೌಲಭ್ಯಗಳು</p>
           <h2 className="font-extrabold text-4xl md:text-5xl tracking-tight mb-4" style={{ color: C.text }}>
             Every Comfort,{" "}
             <span style={{ background: "linear-gradient(90deg,#f97316,#fb923c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
@@ -874,6 +846,10 @@ export default function NorthMetroCityClient() {
       {/* ── CTA ── */}
       <section className="px-6 lg:px-10 py-16 text-center"
         style={{ background: `linear-gradient(135deg, #431407, #7c2d12)` }}>
+        <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          className="font-extrabold text-2xl mb-1" style={{ color: "#fdba74" }}>
+          ನಾರ್ತ್ ಮೆಟ್ರೋ ಸಿಟಿಯಲ್ಲಿ ಆಸಕ್ತಿ ಇದೆಯೇ?
+        </motion.p>
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="font-extrabold text-3xl text-white mb-4">
           Interested in North Metro City?

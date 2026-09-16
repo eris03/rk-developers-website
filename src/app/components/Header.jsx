@@ -43,7 +43,7 @@ export default function Header() {
         <button data-jump="0" className="flex items-center gap-3 group cursor-pointer shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/bmi-logo.png"
+            src="/bmi-logo-new.png"
             alt="BMI Housing"
             className="w-10 h-10 rounded-full object-contain shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
           />

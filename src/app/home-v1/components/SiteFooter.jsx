@@ -27,11 +27,11 @@ export default function SiteFooter() {
               <div className="w-14 h-14 rounded-full bg-white shrink-0 flex items-center justify-center overflow-hidden"
                 style={{ border: "2px solid rgba(255,255,255,0.65)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/bmi-logo.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
+                <img src="/bmi-logo-new.png" alt="BMI Housing" className="w-full h-full object-contain scale-[1.28]" />
               </div>
               <div className="flex flex-col justify-center">
-                <div className="font-bold text-[15px]" style={{ color: C.greenDark }}>BMI Housing</div>
-                <div className="text-[10px] tracking-[0.22em] uppercase" style={{ color: "#3a6b3a" }}>Co-Op Society</div>
+                <div className="font-bold text-[13px] leading-tight" style={{ color: C.greenDark }}>ಬೆಂಗಳೂರು ಮೆಟ್ರೋ ಸಿಟಿ ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್ ಹೌಸಿಂಗ್</div>
+                <div className="text-[11px] mt-0.5" style={{ color: "#3a6b3a" }}>ಕೋ-ಆಪರೇಟಿವ್ ಸೊಸೈಟಿ ಲಿ.</div>
               </div>
             </div>
 
@@ -111,7 +111,7 @@ export default function SiteFooter() {
               {[
                 { label: "Home",                     href: "/" },
                 { label: "E Brochure",               href: "/e-brochure" },
-                { label: "Our Projects",              href: "/our-projects" },
+                { label: "Our Projects",              href: "/our-projects/garden-city" },
                 { label: "BMI Garden City",           href: "/our-projects/garden-city" },
                 { label: "BMI North Metro City",      href: "/our-projects/north-metro-city" },
                 { label: "About Us",                  href: "/our-projects#about" },
@@ -205,7 +205,7 @@ export default function SiteFooter() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.4)" }}
         >
           <div className="text-[11px] tracking-[0.12em]" style={{ color: "rgba(20,50,20,0.65)" }}>
-            © 2025–2026 Bengaluru Metro City Infrastructure (BMI) Housing Co-Operative Society. All rights reserved.
+            © 2023–2026 Bengaluru Metro City Infrastructure Housing Co-Operative Society. All rights reserved.
           </div>
           <div className="flex items-center gap-4 text-[11px]" style={{ color: "rgba(20,50,20,0.65)" }}>
             <a href="/disclaimer" className="hover:text-green-900 transition-colors">Disclaimer</a>

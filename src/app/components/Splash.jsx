@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const LOGO = "/bmi-logo.png";
+const LOGO = "/bmi-logo-new.png";
 
 export default function Splash() {
   const [show, setShow]   = useState(true);

@@ -185,7 +185,7 @@ export default function AuthModal({ open, onClose }) {
             >
               <div className="flex justify-center mb-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/bmi-logo.png" alt="BMI" className="w-14 h-14 rounded-full object-contain bg-white/20 p-1" />
+                <img src="/bmi-logo-new.png" alt="BMI" className="w-14 h-14 rounded-full object-contain bg-white/20 p-1" />
               </div>
               <h2 className="font-extrabold text-white text-xl leading-tight">
                 {step === "success" ? "Welcome! 🎉" : "BMI Member Portal"}
